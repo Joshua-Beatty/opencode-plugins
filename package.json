@@ -16,13 +16,15 @@
     "subagents"
   ],
   "exports": {
-    ".": "./src/index.ts",
-    "./tui": "./src/tui.tsx"
+    ".": "./dist/index.js",
+    "./tui": "./dist/tui.js"
   },
   "files": [
+    "dist",
     "src"
   ],
   "scripts": {
+    "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "install-plugin": "powershell -ExecutionPolicy Bypass -File ./scripts/install.ps1"
   },
@@ -32,11 +34,14 @@
     "solid-js": ">=1.9.0"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/preset-typescript": "^7.27.1",
     "@opencode/client": "^2.0.30",
     "@opencode/plugin": "^2.0.30",
     "@opencode/theme": "^2.0.30",
     "@opentui/core": "^0.5.17",
     "@opentui/solid": "^0.5.17",
+    "babel-preset-solid": "^1.9.12",
     "solid-js": "^1.9.15",
     "typescript": "^5.9.3"
   }

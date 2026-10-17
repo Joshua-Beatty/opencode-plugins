@@ -9,14 +9,15 @@ target="$config_dir/cli-plugins/agent-activity"
 cli_json="$config_dir/cli.json"
 
 mkdir -p "$target"
-cp "$root/src/tui.tsx" "$root/src/activity.ts" "$target/"
+rm -f "$target"/*.ts "$target"/*.tsx
+cp "$root/dist/tui.js" "$root/dist/activity.js" "$target/"
 cat > "$target/package.json" <<'EOF'
 {
   "name": "opencode-agent-activity",
   "version": "0.1.0",
   "type": "module",
   "exports": {
-    "./tui": "./tui.tsx"
+    "./tui": "./tui.js"
   }
 }
 EOF

@@ -8,13 +8,14 @@ $target = Join-Path $configDir "cli-plugins\agent-activity"
 $cliJson = Join-Path $configDir "cli.json"
 
 New-Item -ItemType Directory -Force -Path $target | Out-Null
-Copy-Item -Force (Join-Path $root "src\tui.tsx"), (Join-Path $root "src\activity.ts") $target
+Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $target "*.ts"), (Join-Path $target "*.tsx")
+Copy-Item -Force (Join-Path $root "dist\tui.js"), (Join-Path $root "dist\activity.js") $target
 
 $manifest = [ordered]@{
   name    = "opencode-agent-activity"
   version = "0.1.0"
   type    = "module"
-  exports = [ordered]@{ "./tui" = "./tui.tsx" }
+  exports = [ordered]@{ "./tui" = "./tui.js" }
 }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Join-Path $target "package.json"), ($manifest | ConvertTo-Json -Depth 5), $utf8)

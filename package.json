@@ -1,0 +1,43 @@
+{
+  "name": "opencode-agent-activity",
+  "version": "0.1.0",
+  "description": "OpenCode CLI plugin: live sidebar panel showing subagent status, current step, and output",
+  "type": "module",
+  "license": "MIT",
+  "author": "Joshua Beatty",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joshua-Beatty/AgentActivityPlugin-Opencode.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "agents",
+    "subagents"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "install-plugin": "powershell -ExecutionPolicy Bypass -File ./scripts/install.ps1"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.5.17",
+    "@opentui/solid": ">=0.5.17",
+    "solid-js": ">=1.9.0"
+  },
+  "devDependencies": {
+    "@opencode/client": "^2.0.30",
+    "@opencode/plugin": "^2.0.30",
+    "@opencode/theme": "^2.0.30",
+    "@opentui/core": "^0.5.17",
+    "@opentui/solid": "^0.5.17",
+    "solid-js": "^1.9.15",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,7 +1,7 @@
-# opencode-agent-activity
+# Agent Activity for OpenCode
 
-OpenCode CLI plugin that adds a live **Agents** panel to the session sidebar, showing every subagent
-(child session) spawned from the current session.
+An [OpenCode](https://opencode.ai) plugin that adds a live **Agents** panel to the session sidebar, so you can watch
+background subagents (explore, librarian, oracle, …) without polling `background_output()`.
 
 ```
 ▾ Agents  2 running · 1 done · 1 failed
@@ -12,39 +12,73 @@ OpenCode CLI plugin that adds a live **Agents** panel to the session sidebar, sh
 ✗ explore    Find error handlers      3s
 ```
 
-- **Status**: running (spinner), waiting on permission (◆), succeeded (✓), failed (✗), interrupted (■)
-- **Current step**: in-flight tool call or latest text for running agents
-- **Click a row** to expand: live partial output, final output, or the error, plus an `open session →` link
+- **Status at a glance**: running (spinner), waiting on permission (◆), succeeded (✓), failed (✗), interrupted (■)
+- **Live progress**: the current step of each running agent (in-flight tool call or latest line of text) plus elapsed time
+- **Click a row** to expand it: partial output while running, final output when done, or the error if it failed,
+  plus an `open session →` link
 - **Click the header** to collapse the panel
-- `/agents` (or palette: *Show agent activity*) lists all subagents and jumps to the selected one
+- **`/agents`** (or *Show agent activity* in the command palette) lists every subagent and jumps to the one you pick
+
+Requires OpenCode v2.
 
 ## Install
 
-```powershell
-npm run install-plugin
+### From GitHub (recommended)
+
+```sh
+opencode plugin add github:Joshua-Beatty/AgentActivityPlugin-Opencode
 ```
 
-This copies `src/` to `~/.config/opencode/cli-plugins/agent-activity` and adds it to `cli.json`. Re-run after
-editing the sources, then restart the TUI.
+Restart the TUI. To pin a release, add a tag: `github:Joshua-Beatty/AgentActivityPlugin-Opencode#v0.1.0`.
+
+Update or remove it later with:
+
+```sh
+opencode plugin update github:Joshua-Beatty/AgentActivityPlugin-Opencode
+opencode plugin remove github:Joshua-Beatty/AgentActivityPlugin-Opencode
+```
+
+### Terminal-only (works against remote servers)
+
+`opencode plugin add` registers the plugin with the OpenCode server. If you connect the TUI to a remote server, or you
+just want a local copy, install it as a CLI-only plugin instead:
+
+```sh
+git clone https://github.com/Joshua-Beatty/AgentActivityPlugin-Opencode.git
+cd AgentActivityPlugin-Opencode
+
+# macOS / Linux
+./scripts/install.sh
+
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
+```
+
+This copies the compiled plugin to `~/.config/opencode/cli-plugins/agent-activity` and adds it to the `plugins` list in
+`~/.config/opencode/cli.json`. Restart the TUI afterwards.
+
+Use only one install method at a time, or the panel will appear twice.
 
 ## Options
 
-Use the object form in `cli.json`:
+Pass options with the object form of the plugin entry. For a GitHub install, edit `~/.config/opencode/opencode.json`:
 
 ```json
 {
   "plugins": [
     {
-      "package": "C:/Users/you/.config/opencode/cli-plugins/agent-activity",
-      "options": { "icons": "emoji", "maxItems": 8, "outputLines": 8, "showSteps": true, "hideWhenEmpty": true }
+      "package": "github:Joshua-Beatty/AgentActivityPlugin-Opencode",
+      "options": { "icons": "emoji", "maxItems": 8 }
     }
   ]
 }
 ```
 
+For a terminal-only install, use the same shape in `cli.json` with the local path as `package`.
+
 | Option          | Default   | Description                                         |
 | --------------- | --------- | --------------------------------------------------- |
-| `icons`         | `"glyph"` | `"emoji"` uses 🟡 ✅ ❌ like the original mockup    |
+| `icons`         | `"glyph"` | `"emoji"` shows 🟡 ✅ ❌ instead of glyphs          |
 | `maxItems`      | `8`       | Most recent agents shown; older ones via `/agents`  |
 | `outputLines`   | `8`       | Output lines shown when a row is expanded           |
 | `showSteps`     | `true`    | Show the current step under running rows            |
@@ -52,7 +86,15 @@ Use the object form in `cli.json`:
 
 ## Develop
 
-```powershell
-npm install
+```sh
+npm install --legacy-peer-deps
 npm run typecheck
+npm run compile   # src/ -> dist/
 ```
+
+`dist/` is committed because OpenTUI only compiles Solid JSX for files outside `node_modules`, so installed packages
+must ship pre-compiled JavaScript. Run `npm run compile` and commit `dist/` after changing anything in `src/`.
+
+## License
+
+MIT

@@ -24,7 +24,7 @@
     "src"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "compile": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "install-plugin": "powershell -ExecutionPolicy Bypass -File ./scripts/install.ps1"
   },

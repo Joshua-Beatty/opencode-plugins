@@ -1,0 +1,31 @@
+{
+  "name": "opencode-all-sessions",
+  "version": "0.1.0",
+  "description": "OpenCode 2 CLI plugin that adds /all-sessions: a session picker across every directory",
+  "type": "module",
+  "license": "MIT",
+  "author": "Joshua Beatty",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joshua-Beatty/opencode-plugins.git",
+    "directory": "packages/all-sessions"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "sessions"
+  ],
+  "exports": {
+    "./tui": "./dist/tui.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.0",
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  }
+}

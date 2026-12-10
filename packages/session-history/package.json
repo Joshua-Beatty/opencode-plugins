@@ -1,0 +1,31 @@
+{
+  "name": "opencode-session-history",
+  "version": "0.1.0",
+  "description": "OpenCode 2 plugin that gives agents session_search, session_read and session_open: find a past session from any directory, read it, and show it in place of the current one or in a new kitty tab",
+  "type": "module",
+  "license": "MIT",
+  "author": "Joshua Beatty",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joshua-Beatty/opencode-plugins.git",
+    "directory": "packages/session-history"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "kitty",
+    "sessions"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./tui": "./dist/tui.js",
+    "./rpc": "./dist/rpc.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.0"
+  }
+}

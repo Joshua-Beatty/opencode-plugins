@@ -1,0 +1,30 @@
+{
+  "name": "opencode-pr-watch",
+  "version": "0.2.0",
+  "description": "OpenCode 2 plugin that watches a GitHub PR via the gh CLI and wakes the session when CI finishes or anyone comments",
+  "type": "module",
+  "license": "MIT",
+  "author": "Joshua Beatty",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joshua-Beatty/opencode-plugins.git",
+    "directory": "packages/pr-watch"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "github",
+    "pull-request",
+    "ci"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.0"
+  }
+}

@@ -48,11 +48,23 @@ npm run compile               # src/ -> dist/ for every package, or: npm run com
 ```
 
 Sources are in `packages/<name>/src`. `dist/` is committed because OpenTUI only compiles Solid JSX for files outside
-`node_modules`, so installed packages must ship pre-compiled JavaScript. Run `npm run compile` and commit `dist/` after
-changing anything in `src/`.
+`node_modules`, so installed packages must ship pre-compiled JavaScript.
 
-To try a change before pushing it, point the plugin's config entry at the absolute path of `packages/<name>` instead
-of the GitHub address.
+### Changing a plugin
+
+1. Edit the files in `packages/<name>/src`.
+2. Run `npm run typecheck -- <name>` and `npm run compile -- <name>`.
+3. Commit the `src/` and `dist/` changes together and push to `main`.
+4. Run `opencode plugin update` to install the new commit now. Without it, OpenCode picks the commit up on its next
+   startup or within 24 hours.
+
+### Trying a change before pushing
+
+1. In `~/.config/opencode/opencode.json` (or `cli.json` for `all-sessions` and `agentblobs`), replace the plugin's
+   GitHub address with the absolute path of `packages/<name>`. Keep any `options` as they are.
+2. Run `npm run compile -- <name>` after each edit. OpenCode loads `dist/`, not `src/`, and reloads the plugin when
+   the files change.
+3. When you are done, put the GitHub address back, then follow the steps above to publish the change.
 
 The root `package.json` deliberately has no `workspaces` field and no `prepare` or `build` script: either one makes a
 Git install run a full dependency install of this repository first.
